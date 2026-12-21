@@ -376,6 +376,8 @@
   .art-img{aspect-ratio:1.9/1;background:linear-gradient(135deg,rgba(59,130,246,.22),rgba(139,92,246,.22));overflow:hidden;display:flex;align-items:center;justify-content:center}
   .art-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
   .art:hover .art-img img{transform:scale(1.04)}
+  .art-img.fit{background:#fff}
+  .art-img.fit img{object-fit:contain;padding:14px}
   .art-img span{font-family:'JetBrains Mono';font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;padding:0 18px;text-align:center}
   .art-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
   .art-meta{font-family:'JetBrains Mono';font-size:.7rem;color:var(--purple);letter-spacing:.04em}
@@ -1292,7 +1294,7 @@ loadWriteups();
   }
   function card(a){
     const img=a.image
-      ?`<img src="${e(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+      ?`<img src="${e(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth/this.naturalHeight<1.15)this.parentNode.classList.add(&quot;fit&quot;)">`
       :`<span>${e((a.tags&&a.tags[0])?nice(a.tags[0]):'Medium')}</span>`;
     return `<a class="art" href="${e(a.url)}" target="_blank" rel="noopener">
       <div class="art-img">${img}</div>

@@ -225,7 +225,7 @@
     "subtitle": "",
     "url": "https://medium.com/@basharraed/creating-a-welcome-message-in-active-directory-73e913c10b76",
     "date": "2026-01-10T16:18:20.752Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -237,7 +237,7 @@
     "subtitle": "",
     "url": "https://medium.com/@basharraed/how-to-configure-a-shared-folder-in-windows-9a78989e3725",
     "date": "2026-01-09T16:01:46.139Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -249,7 +249,7 @@
     "subtitle": "",
     "url": "https://medium.com/@basharraed/monitor-unauthorized-access-on-your-domain-controller-using-discord-alerts-2161a65b0bd2",
     "date": "2026-01-09T16:01:10.731Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "logging-and-monitoring",
       "active-directory",
@@ -263,7 +263,7 @@
     "subtitle": "",
     "url": "https://medium.com/@basharraed/enabling-file-share-auditing-in-active-directory-windows-server-7f71755fe8b7",
     "date": "2026-01-08T15:37:59.569Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -275,7 +275,7 @@
     "subtitle": "",
     "url": "https://medium.com/@basharraed/how-to-map-network-drives-via-gpo-157737865e49",
     "date": "2026-01-08T15:37:12.918Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -287,7 +287,7 @@
     "subtitle": "",
     "url": "https://medium.com/@basharraed/hardening-windows-environments-with-microsoft-security-baseline-templates-ddd9bace8144",
     "date": "2026-01-07T15:30:51.611Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -299,7 +299,7 @@
     "subtitle": "Configuring a Print Server in Windows Server",
     "url": "https://medium.com/@basharraed/configure-ad-feature-print-server-role-abf092af1e1f",
     "date": "2026-01-07T15:30:29.831Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -311,7 +311,7 @@
     "subtitle": "Configuring a Baseline User Interface Policy for Domain-Joined Computers",
     "url": "https://medium.com/@basharraed/configure-ad-features-part-1-configuring-baseline-gpos-centeralized-admin-control-using-174afc99098a",
     "date": "2026-01-06T15:30:39.884Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -323,7 +323,7 @@
     "subtitle": "How SMB, RPC, and WMI Work Together",
     "url": "https://medium.com/@basharraed/enabling-remote-shutdown-in-active-directory-cbf7ba435e4b",
     "date": "2026-01-06T15:30:15.410Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -335,7 +335,7 @@
     "subtitle": "",
     "url": "https://medium.com/@basharraed/installing-windows-server-update-services-wsus-in-active-directory-59bc9a67a0b9",
     "date": "2026-01-05T15:29:08.826Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -347,7 +347,7 @@
     "subtitle": "Remote Desktop Protocol (RDP) allows administrators or authorized users to remotely access domain-joined computers. In an Active Directory…",
     "url": "https://medium.com/@basharraed/enabling-remote-desktop-in-active-directory-322d38209814",
     "date": "2026-01-05T15:28:38.972Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -359,7 +359,7 @@
     "subtitle": "",
     "url": "https://medium.com/@basharraed/configuring-unique-local-administrator-passwords-using-microsoft-laps-in-active-directory-918f6e188846",
     "date": "2026-01-04T14:51:54.005Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -371,7 +371,7 @@
     "subtitle": "",
     "url": "https://medium.com/@basharraed/preparing-the-environment-for-active-directory-d71ba658c812",
     "date": "2026-01-04T14:51:36.696Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -383,7 +383,7 @@
     "subtitle": "",
     "url": "https://medium.com/@basharraed/how-to-create-ous-groups-gpos-and-join-machines-to-a-domain-c83253cc1b64",
     "date": "2026-01-03T13:04:36.578Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
@@ -395,7 +395,7 @@
     "subtitle": "",
     "url": "https://medium.com/@basharraed/automating-os-deployment-using-mdt-and-wds-8f8d7ad068cc",
     "date": "2026-01-03T13:04:00.331Z",
-    "image": "",
+    "image": "https://miro.medium.com/v2/resize:fit:918/1*hFDUk68bbZf1J9DHydW8ug.png",
     "tags": [
       "active-directory"
     ],
