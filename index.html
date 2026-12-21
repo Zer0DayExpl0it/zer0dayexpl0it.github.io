@@ -419,6 +419,22 @@
   @keyframes lkPing{0%{box-shadow:0 0 0 0 rgba(139,92,246,.6)}70%{box-shadow:0 0 0 8px rgba(139,92,246,0)}100%{box-shadow:0 0 0 0 rgba(139,92,246,0)}}
   @media (prefers-reduced-motion: reduce){.lk-lock .shackle,.lk-lock .body,.lk-redact span,.lk-badge i{animation:none}}
 </style>
+<style id="glitch-css">
+  /* glitch: once on the name at load, on hover for locked project titles */
+  .gl-run{animation:glitch .65s steps(1,end) 1}
+  .proj.locked h4{display:inline-block}
+  @keyframes glitch{
+    0%{transform:none;filter:none;clip-path:none}
+    8%{transform:translate(-4px,0) skewX(-10deg);filter:drop-shadow(-3px 0 #ff2d55) drop-shadow(3px 0 #00e5ff)}
+    18%{transform:translate(5px,0);clip-path:inset(18% 0 52% 0);filter:drop-shadow(3px 0 #ff2d55) drop-shadow(-3px 0 #00e5ff)}
+    28%{transform:translate(-2px,1px);clip-path:inset(62% 0 8% 0)}
+    38%{transform:none;clip-path:none;filter:drop-shadow(-2px 0 #ff2d55) drop-shadow(2px 0 #00e5ff)}
+    50%{transform:translate(3px,0) skewX(6deg);clip-path:inset(40% 0 35% 0)}
+    62%{transform:translate(-1px,0);clip-path:none;filter:drop-shadow(1px 0 #ff2d55) drop-shadow(-1px 0 #00e5ff)}
+    76%{transform:none;filter:none}
+    100%{transform:none;filter:none;clip-path:none}}
+  @media (prefers-reduced-motion: reduce){.gl-run{animation:none}}
+</style>
 <style id="extra-soc">
   /* labeled social pills */
   #socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -817,6 +833,28 @@ const lockedProjs=[
   {k:'AI Agents · Client work',n:'AI Market Research Agents',p:'Agents that track competitors and prices for a small business and turn it into a weekly report.',s:'In final testing'}];
 const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" stroke="#8B5CF6"/><g class="body"><rect x="4.5" y="11" width="15" height="10" rx="2.5" stroke="#3B82F6"/><circle cx="12" cy="15.4" r="1.3" fill="#3B82F6" stroke="none"/><path d="M12 16.6v1.6" stroke="#3B82F6"/></g></svg>';
 $('#proj').insertAdjacentHTML('beforeend',lockedProjs.map((p,i)=>`<div class="proj locked rv d${(i%2)+1}" aria-label="${esc(p.n)}: coming soon"><div class="lk-top"><div><div class="pk">${p.k}</div><h4>${esc(p.n)}</h4></div><div class="lk-lock">${LOCK_SVG}</div></div><p>${esc(p.p)}</p><div class="lk-redact" aria-hidden="true"><span></span><span></span><span></span></div><div class="lk-badge"><i></i>${esc(p.s)} · Coming soon</div></div>`).join(''));
+/* glitch helpers: shake/split via CSS class, letters scrambled briefly via JS */
+const GL_CHARS='!<>-_\\/[]{}=+*^?#01';
+function glScramble(el,ms){
+  const real=el.dataset.real||(el.dataset.real=el.textContent);
+  const steps=Math.max(4,Math.round(ms/45));let n=0;
+  clearInterval(el._gl);
+  el._gl=setInterval(()=>{
+    n++;const keep=Math.floor(real.length*n/steps);
+    el.textContent=[...real].map((c,i)=>c===' '||i<keep?c:GL_CHARS[Math.floor(Math.random()*GL_CHARS.length)]).join('');
+    if(n>=steps){clearInterval(el._gl);el.textContent=real;}
+  },45);
+}
+function glitchOnce(box,texts,ms){
+  if(reduce||box.classList.contains('gl-run'))return;
+  box.classList.add('gl-run');texts.forEach(t=>glScramble(t,ms));
+  setTimeout(()=>box.classList.remove('gl-run'),700);
+}
+document.querySelectorAll('.proj.locked').forEach(card=>{
+  const h=card.querySelector('h4');
+  card.addEventListener('mouseenter',()=>glitchOnce(h,[h],420));
+});
+setTimeout(()=>{const h1=document.querySelector('.hero h1');if(h1)glitchOnce(h1,[...h1.querySelectorAll('.ln span')],520);},1500);
 $('#tl').innerHTML=tlData.map(t=>`<div class="tli rv"><div class="ty">${t.y}</div><div class="tt">${t.t}</div></div>`).join('');
 
 const evCard=(e,i)=>{
