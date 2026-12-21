@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zer0dayexpl0it.github.io/sitemap.xml
