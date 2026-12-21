@@ -840,7 +840,7 @@ function paintActivity(items){
   const el=document.getElementById('activityStrip');if(!el)return;
   if(!items||!items.length){el.innerHTML='';return;}
   const inner=`<span class="act-label">Latest:</span>`+items.map(i=>
-    `<span class="act-item">${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.label)}</a>`:esc(i.label)} <span class="act-kind">— ${esc(i.kind)}</span></span>`
+    `<span class="act-item">${i.url&&/^https:\/\//i.test(i.url)?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.label)}</a>`:esc(i.label)} <span class="act-kind">— ${esc(i.kind)}</span></span>`
   ).join('<span class="act-sep">·</span>');
   el.innerHTML=`<span class="act-row">${inner}</span>`;
 }
@@ -1136,12 +1136,14 @@ function mdToHtml(src){
   }
   return out.join('\n');
 }
+// only http(s), in-page (#) and relative links; blocks javascript:, data: and other schemes
+function safeHref(u){u=String(u).replace(/&amp;/g,'&').trim();return /^(https?:\/\/|#|\/|\.{1,2}\/)/i.test(u)||!/^[^\/?#]*:/.test(u);}
 function inline(s){
   return s
     .replace(/`([^`]+)`/g,'<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g,'<em>$1</em>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,t,u)=>safeHref(u)?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:t);
 }
 
 /* parse YAML-ish frontmatter */
@@ -1308,7 +1310,7 @@ function renderWU(){
   const pageItems=out.slice(start,start+PER);
   grid.innerHTML=pageItems.map(w=>{
     const idx=WRITEUPS.indexOf(w);
-    const diff=w.difficulty?`<span class="diff ${w.difficulty}">${w.difficulty.toUpperCase()}</span>`:'';
+    const diff=w.difficulty?`<span class="diff ${esc(w.difficulty)}">${esc(w.difficulty.toUpperCase())}</span>`:'';
     const excerpt=w.source==='pdf'
       ? 'PDF writeup \u2014 opens on GitHub.'
       : esc(w.md.replace(/```[\s\S]*?```/g,'').replace(/[#>*`_\-]/g,'').replace(/\s+/g,' ').trim().slice(0,120))+'…';
@@ -1358,7 +1360,7 @@ $('#wuPager').addEventListener('click',e=>{
 function openWriteup(i){
   const w=WRITEUPS[i];if(!w)return;
   if(w.source==='pdf'){window.open(w.pdfUrl,'_blank','noopener');return;}
-  const diff=w.difficulty?`<span class="diff ${w.difficulty}">${w.difficulty.toUpperCase()}</span>`:'';
+  const diff=w.difficulty?`<span class="diff ${esc(w.difficulty)}">${esc(w.difficulty.toUpperCase())}</span>`:'';
   $('#md').innerHTML=`<div class="mt"><h3>${esc(w.title)}</h3><button class="x" data-x>✕</button></div>
     <div class="mm">${diff}<span>${esc(w.category)}</span>${w.views?`<span>👁 ${fmtViews(w.views)}</span>`:''}<span>⏱ ${w.read}</span><span>${esc(w.date||'')}</span></div>
     <div class="wtags" style="display:flex;gap:7px;flex-wrap:wrap">${w.tags.map(t=>`<span class="wtag">#${esc(t)}</span>`).join('')}</div>
@@ -1497,11 +1499,13 @@ loadWriteups();
     const c=CATS.find(x=>x.k===cat);
     return c.t?all.filter(a=>(a.tags||[]).some(t=>c.t.includes(t))):all;
   }
+  const okUrl=u=>/^https:\/\/([a-z0-9-]+\.)*medium\.com\//i.test(String(u||''));
+  const okImg=u=>/^https:\/\//i.test(String(u||''));
   function card(a){
-    const img=a.image
+    const img=okImg(a.image)
       ?`<img src="${e(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth/this.naturalHeight<1.15)this.parentNode.classList.add(&quot;fit&quot;)">`
       :`<span>${e((a.tags&&a.tags[0])?nice(a.tags[0]):'Medium')}</span>`;
-    return `<a class="art" href="${e(a.url)}" target="_blank" rel="noopener">
+    return `<a class="art" href="${e(okUrl(a.url)?a.url:PROFILE)}" target="_blank" rel="noopener">
       <div class="art-img">${img}</div>
       <div class="art-body">
         <div class="art-meta">${fmt(a.date)}${a.readMin?` · ${a.readMin} min read`:''}</div>

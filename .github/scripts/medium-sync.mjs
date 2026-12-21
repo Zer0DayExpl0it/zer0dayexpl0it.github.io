@@ -37,7 +37,10 @@ function parse(item) {
 const res = await fetch(FEED, { headers: { 'User-Agent': 'medium-sync (github action)' } });
 if (!res.ok) throw new Error(`Feed request failed: ${res.status}`);
 const xml = await res.text();
-const fresh = xml.split('<item>').slice(1).map(parse);
+const fresh = xml.split('<item>').slice(1).map(parse)
+  // keep only real Medium post links and https images
+  .filter(a => /^https:\/\/([a-z0-9-]+\.)*medium\.com\//i.test(a.url))
+  .map(a => ({ ...a, image: /^https:\/\//i.test(a.image) ? a.image : '' }));
 if (!fresh.length) throw new Error('Feed had no posts; leaving articles.json alone.');
 
 let old = [];
