@@ -366,6 +366,27 @@
   /* hero credentials line */
   .hcreds{margin-top:14px;font-family:'JetBrains Mono';font-size:clamp(.78rem,1.6vw,.95rem);color:var(--blue);letter-spacing:.02em;opacity:0;animation:fadeUp .8s var(--ease) .95s forwards}
 </style>
+<style id="articles-css">
+  .art-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+  .art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+  @media (max-width:960px){.art-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){.art-grid{grid-template-columns:1fr}}
+  .art{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--panel-b);border-radius:18px;overflow:hidden;backdrop-filter:blur(10px);transition:.3s var(--ease);color:inherit;text-decoration:none}
+  .art:hover{border-color:var(--purple-soft);transform:translateY(-4px)}
+  .art-img{aspect-ratio:1.9/1;background:linear-gradient(135deg,rgba(59,130,246,.22),rgba(139,92,246,.22));overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .art-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+  .art:hover .art-img img{transform:scale(1.04)}
+  .art-img span{font-family:'JetBrains Mono';font-size:.8rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;padding:0 18px;text-align:center}
+  .art-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .art-meta{font-family:'JetBrains Mono';font-size:.7rem;color:var(--purple);letter-spacing:.04em}
+  .art h4{font-size:1.05rem;line-height:1.35;font-weight:600;margin:0}
+  .art p{color:var(--muted);font-size:.88rem;line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .art-tags{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+  .art-tags span{font-family:'JetBrains Mono';font-size:.66rem;color:var(--blue);border:1px solid var(--panel-b);border-radius:100px;padding:3px 9px}
+  .art-more{display:flex;justify-content:center;margin-top:30px}
+  .art-status{color:var(--muted);margin-top:24px;font-size:.95rem}
+  .art-status a{color:var(--blue)}
+</style>
 <style id="extra-soc">
   /* labeled social pills */
   #socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -386,7 +407,7 @@
   <a href="#hero" class="logo"><b>~</b>/bashar_abdalla</a>
   <div class="nlinks" id="nlinks">
     <a href="#about">About</a><a href="#skills">Expertise</a><a href="#writeups">Writeups</a>
-    <a href="#certs">Certs</a><a href="#projects">Projects</a><a href="#events">Events</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <a href="#certs">Certs</a><a href="#projects">Projects</a><a href="#articles">Articles</a><a href="#events">Events</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
   </div>
   <button class="nburg" id="nburg" aria-label="Menu">≡</button>
 </div></nav>
@@ -465,10 +486,20 @@
   <div class="proj-grid" id="proj"></div>
 </div></section>
 
+<section id="articles"><div class="wrap">
+  <div class="eyebrow rv">06 — Writing</div>
+  <h2 class="stitle rv d1">Articles</h2>
+  <p class="slead rv d1">What I write on Medium, from Claude Code and AI agents to SOC automation and Active Directory. New posts show up here automatically.</p>
+  <div class="art-bar" id="artFilters"></div>
+  <div class="art-grid" id="artGrid"></div>
+  <div class="art-status" id="artStatus"></div>
+  <div class="art-more" id="artMore"></div>
+</div></section>
+
 <section id="activity" style="display:none"></section>
 
 <section id="events"><div class="wrap">
-  <div class="eyebrow rv">06 — Community</div>
+  <div class="eyebrow rv">07 — Community</div>
   <h2 class="stitle rv d1">Conferences &amp; events</h2>
   <p class="slead rv d1">Where I go to learn from the field and stay current with offensive and defensive security.</p>
   <div class="ev-carousel">
@@ -482,20 +513,20 @@
 </div></section>
 
 <section id="competitions"><div class="wrap">
-  <div class="eyebrow rv">07 — Competitions</div>
+  <div class="eyebrow rv">08 — Competitions</div>
   <h2 class="stitle rv d1">CTFs &amp; competitions</h2>
   <p class="slead rv d1">Hands-on practice against vulnerable machines: enumeration, exploitation, privilege escalation, and reporting.</p>
   <div class="ev-grid" id="comps"></div>
 </div></section>
 
 <section id="journey"><div class="wrap">
-  <div class="eyebrow rv">08 — Journey</div>
+  <div class="eyebrow rv">09 — Journey</div>
   <h2 class="stitle rv d1">The path so far</h2>
   <div class="tl" id="tl"></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <div class="eyebrow rv" style="justify-content:center">09 — Contact</div>
+  <div class="eyebrow rv" style="justify-content:center">10 — Contact</div>
   <h2 class="rv d1">Let's talk <span class="grad">security</span></h2>
   <p class="glead rv d1">Looking for a client-facing penetration testing consultancy role. I'm also open to red team work and engagements.</p>
   <div class="socials rv d2" id="socials"></div>
@@ -1229,6 +1260,64 @@ function setWriteupStat(v){const el=document.getElementById('statWriteups');if(e
 initViews();
 renderActivity();   // pulls the 5 most recent writeup-touching commits straight from GitHub
 loadWriteups();
+</script>
+<script>
+/* ============================================================
+   MEDIUM ARTICLES
+   articles.json is written by .github/workflows/medium-sync.yml,
+   which reads the Medium feed every 6 hours. Nothing to edit here
+   when you publish: the next sync adds the post.
+   ============================================================ */
+(function(){
+  const grid=document.getElementById('artGrid'),bar=document.getElementById('artFilters'),
+        more=document.getElementById('artMore'),status=document.getElementById('artStatus');
+  if(!grid)return;
+  const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const PROFILE='https://medium.com/@basharraed';
+  const STEP=6;
+  // Each filter is a list of tags; a post matches if it has any of them.
+  const CATS=[
+    {k:'all',l:'All'},
+    {k:'ai',l:'Claude & AI',t:['claude','claude-code','ai-agent','llm','mcp-server','ai']},
+    {k:'soc',l:'SOC & Blue Team',t:['blue-team','logging-and-monitoring']},
+    {k:'ad',l:'Active Directory',t:['active-directory','windows-server']},
+    {k:'net',l:'Cloud & Network',t:['aws','aws-security','cloud-computing','firewall','networking']}
+  ];
+  let all=[],cat='all',shown=STEP;
+  const fmt=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const nice=t=>t.replace(/-/g,' ');
+  function list(){
+    const c=CATS.find(x=>x.k===cat);
+    return c.t?all.filter(a=>(a.tags||[]).some(t=>c.t.includes(t))):all;
+  }
+  function card(a){
+    const img=a.image
+      ?`<img src="${e(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+      :`<span>${e((a.tags&&a.tags[0])?nice(a.tags[0]):'Medium')}</span>`;
+    return `<a class="art" href="${e(a.url)}" target="_blank" rel="noopener">
+      <div class="art-img">${img}</div>
+      <div class="art-body">
+        <div class="art-meta">${fmt(a.date)}${a.readMin?` · ${a.readMin} min read`:''}</div>
+        <h4>${e(a.title)}</h4>
+        ${a.subtitle?`<p>${e(a.subtitle)}</p>`:''}
+        <div class="art-tags">${(a.tags||[]).slice(0,3).map(t=>`<span>${e(nice(t))}</span>`).join('')}</div>
+      </div></a>`;
+  }
+  function render(){
+    const l=list();
+    grid.innerHTML=l.slice(0,shown).map(card).join('');
+    more.innerHTML=l.length>shown
+      ?`<button class="fbtn" type="button" id="artMoreBtn">Show more (${l.length-shown})</button>`
+      :`<a class="fbtn" href="${PROFILE}" target="_blank" rel="noopener">All posts on Medium →</a>`;
+  }
+  bar.innerHTML=CATS.map(c=>`<button class="fbtn${c.k===cat?' active':''}" type="button" data-cat="${c.k}">${c.l}</button>`).join('');
+  bar.addEventListener('click',ev=>{const b=ev.target.closest('.fbtn');if(!b)return;
+    bar.querySelectorAll('.fbtn').forEach(x=>x.classList.toggle('active',x===b));cat=b.dataset.cat;shown=STEP;render();});
+  more.addEventListener('click',ev=>{if(ev.target.id==='artMoreBtn'){shown+=STEP;render();}});
+  fetch('articles.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
+    all=d.slice().sort((a,b)=>b.date.localeCompare(a.date));render();
+  }).catch(()=>{status.innerHTML=`Couldn't load the article list right now. <a href="${PROFILE}" target="_blank" rel="noopener">Read them on Medium →</a>`;});
+})();
 </script>
 </body>
 </html>

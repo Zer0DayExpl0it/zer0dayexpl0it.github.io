@@ -1,0 +1,436 @@
+[
+  {
+    "id": "935d0235317c",
+    "title": "Claude Code Without the Buzzwords: Skills, Agents, Hooks, MCP and Plugins",
+    "subtitle": "What each one really is, how they fit together, and which one you need",
+    "url": "https://medium.com/@basharraed/claude-code-without-the-buzzwords-skills-agents-hooks-mcp-and-plugins-935d0235317c",
+    "date": "2026-12-20T21:30:57.000Z",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*GaLPQ9RQH36SKgKER9qA4g.png",
+    "tags": [
+      "claude-code",
+      "ai-agent",
+      "llm",
+      "ai",
+      "cybersecurity"
+    ],
+    "readMin": 22
+  },
+  {
+    "id": "a4b60f39ea85",
+    "title": "Teaching Claude Code New Tricks",
+    "subtitle": "How to make Claude Code work your way, with CLAUDE.md, settings and small add-ons called mods",
+    "url": "https://medium.com/@basharraed/teaching-claude-code-new-tricks-a4b60f39ea85",
+    "date": "2026-12-19T21:46:54.000Z",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*LsP3jfsubYK2YpNLO4KbOQ.png",
+    "tags": [
+      "claude-code",
+      "cybersecurity",
+      "llm",
+      "ai",
+      "ai-agent"
+    ],
+    "readMin": 15
+  },
+  {
+    "id": "6ab139695139",
+    "title": "When Claude Code Runs Out of Room",
+    "subtitle": "Context, compaction and the prompt cache, and how to keep Claude on track in a long session",
+    "url": "https://medium.com/@basharraed/when-claude-code-runs-out-of-room-6ab139695139",
+    "date": "2026-12-18T23:05:15.000Z",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*_gh3Lma3N4OhBIUR_tr1Ug.png",
+    "tags": [
+      "ai-agent",
+      "cybersecurity",
+      "llm",
+      "claude",
+      "ai"
+    ],
+    "readMin": 10
+  },
+  {
+    "id": "315f49128b8f",
+    "title": "Short-Term and Long-Term Memory for an AI Coding Agent",
+    "subtitle": "What your agent should read every session, what it should only write, and how to keep both useful",
+    "url": "https://medium.com/@basharraed/short-term-and-long-term-memory-for-an-ai-coding-agent-315f49128b8f",
+    "date": "2026-12-18T16:28:05.000Z",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*eT9SfHUp19HtjTc-HiBOaQ.png",
+    "tags": [
+      "llm",
+      "ai",
+      "cybersecurity",
+      "claude-code",
+      "ai-agent"
+    ],
+    "readMin": 12
+  },
+  {
+    "id": "443cfb89f4b5",
+    "title": "I Gave Claude Code a Second Brain",
+    "subtitle": "Your AI coding agent forgets everything between sessions. Here’s how to give it a memory with Obsidian, plain Markdown and a few clear rules.",
+    "url": "https://medium.com/@basharraed/i-gave-claude-code-a-second-brain-443cfb89f4b5",
+    "date": "2026-12-18T14:51:55.000Z",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*PrxUZGJGM5Hkz-lZP_gbHA.png",
+    "tags": [
+      "cybersecurity",
+      "ai",
+      "llm",
+      "claude",
+      "ai-agent"
+    ],
+    "readMin": 14
+  },
+  {
+    "id": "9e81e1751cee",
+    "title": "I Knew Every AWS Security Service. I Still Failed the Exam. Here’s How I Passed.",
+    "subtitle": "How I passed SCS-C03 on my second attempt by learning how the services fit together.",
+    "url": "https://medium.com/@basharraed/how-i-passed-the-aws-security-specialty-scs-c03-on-my-second-attempt-9e81e1751cee",
+    "date": "2026-11-10T18:02:38.000Z",
+    "image": "https://cdn-images-1.medium.com/max/516/1*9mkSA5R-eLgu5K8H4rt9bQ.png",
+    "tags": [
+      "cloud-computing",
+      "aws-security",
+      "aws",
+      "information-technology",
+      "cybersecurity"
+    ],
+    "readMin": 12
+  },
+  {
+    "id": "78e7fa80d986",
+    "title": "A Complete AI-Powered SOC: From Detection to Automated Response with Wazuh, n8n, Claude AI, and MCP",
+    "subtitle": "Designing a Human-in-the-Loop Security Operations Center with Automated Threat Analysis and Response",
+    "url": "https://medium.com/@basharraed/a-complete-ai-powered-soc-from-detection-to-automated-response-with-wazuh-n8n-claude-ai-and-mcp-78e7fa80d986",
+    "date": "2026-03-13T17:30:04.000Z",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*tV7oR8LkAqIhkab6WVbf1Q.jpeg",
+    "tags": [
+      "claude",
+      "blue-team",
+      "cybersecurity",
+      "ai",
+      "mcp-server"
+    ],
+    "readMin": 7
+  },
+  {
+    "id": "03a1ed685ce4",
+    "title": "Phase 3: Human Approval (The Immovable Gate)",
+    "subtitle": "Once the Wazuh alert reaches n8n and is cleaned up by the Function/Code node, the next step is Human-in-the-Loop analysis. This is the…",
+    "url": "https://medium.com/@basharraed/phase-3-human-approval-the-immovable-gate-03a1ed685ce4",
+    "date": "2026-03-13T16:08:19.753Z",
+    "image": "https://miro.medium.com/v2/resize:fit:1200/1*v7MbSGe6SMgfD7QETWDABA.png",
+    "tags": [
+      "cybersecurity",
+      "ai",
+      "claude",
+      "information-technology",
+      "blue-team"
+    ],
+    "readMin": 8
+  },
+  {
+    "id": "08a7e8d8c6de",
+    "title": "Phase 1: Wazuh (The Detection Engine)",
+    "subtitle": "Installing and Configuring Wazuh for Endpoint Threat Detection",
+    "url": "https://medium.com/@basharraed/phase-1-wazuh-the-detection-engine-08a7e8d8c6de",
+    "date": "2026-03-12T23:21:21.110Z",
+    "image": "https://miro.medium.com/v2/resize:fit:1200/1*Y6TO45GPeK4ckUB1LY_2vw.png",
+    "tags": [
+      "information-technology",
+      "ai",
+      "claude",
+      "open-source",
+      "cybersecurity"
+    ],
+    "readMin": 13
+  },
+  {
+    "id": "39967f272dc0",
+    "title": "Phase 6: What Is Claude Code and How Is It Different from Claude Desktop",
+    "subtitle": "Before getting into the setup it is important to understand the difference between the two tools because they are easy to confuse.",
+    "url": "https://medium.com/@basharraed/phase-6-what-is-claude-code-and-how-is-it-different-from-claude-desktop-39967f272dc0",
+    "date": "2026-03-12T17:17:58.000Z",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*g-W4fL1AmhzYAY21raUrNA.png",
+    "tags": [
+      "mcp-server",
+      "claude",
+      "cybersecurity",
+      "information-technology",
+      "ai"
+    ],
+    "readMin": 4
+  },
+  {
+    "id": "60cd4c265b24",
+    "title": "Phase 5: Claude + MCP (Intelligent Response)",
+    "subtitle": "At this stage of the project, the system can already:",
+    "url": "https://medium.com/@basharraed/phase-5-claude-mcp-intelligent-response-60cd4c265b24",
+    "date": "2026-03-12T17:16:17.000Z",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*WosUKqTu8spVUGksv0ECYA.png",
+    "tags": [
+      "blue-team",
+      "cybersecurity",
+      "claude",
+      "ai",
+      "mcp-server"
+    ],
+    "readMin": 24
+  },
+  {
+    "id": "29b56e047edc",
+    "title": "Phase 4: MariaDB (Approved Alert Storage)",
+    "subtitle": "After the analyst approves an alert, we need a place to store the validated security events . For this purpose, we use MariaDB , a reliable open-source relational database that is fully compatible…",
+    "url": "https://medium.com/@basharraed/phase-4-mariadb-approved-alert-storage-29b56e047edc",
+    "date": "2026-03-11T16:35:59.000Z",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*81cOPVK2cAMLMxttw0TmBQ.png",
+    "tags": [
+      "ai",
+      "open-source",
+      "claude",
+      "cybersecurity",
+      "information-technology"
+    ],
+    "readMin": 4
+  },
+  {
+    "id": "e730afc77573",
+    "title": "Phase 2: n8n (The Workflow Orchestrator)",
+    "subtitle": "After Wazuh detects an alert, we need a way to automate actions, route alerts, and wait for human approval. That’s where n8n comes in. It’s…",
+    "url": "https://medium.com/@basharraed/phase-2-n8n-the-workflow-orchestrator-e730afc77573",
+    "date": "2026-03-10T17:40:49.509Z",
+    "image": "https://miro.medium.com/v2/resize:fit:1200/1*QN9N7bKs7SF_6mJnWjkCRA.png",
+    "tags": [
+      "cybersecurity",
+      "ai",
+      "claude",
+      "open-source",
+      "information-technology"
+    ],
+    "readMin": 11
+  },
+  {
+    "id": "8e98e683c69c",
+    "title": "From Red Team Operator to Active Directory Administrator",
+    "subtitle": "From Owning Domains to Administering Them (A highly detailed walkthrough)",
+    "url": "https://medium.com/@basharraed/from-red-team-operator-to-active-directory-administrator-8e98e683c69c",
+    "date": "2026-01-11T14:14:26.595Z",
+    "image": "https://miro.medium.com/v2/resize:fit:1200/1*Tg-_RwPRQdz-e1JcR3ZsHA.jpeg",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 5
+  },
+  {
+    "id": "73e913c10b76",
+    "title": "Creating a Welcome Message in Active Directory",
+    "subtitle": "",
+    "url": "https://medium.com/@basharraed/creating-a-welcome-message-in-active-directory-73e913c10b76",
+    "date": "2026-01-10T16:18:20.752Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 3
+  },
+  {
+    "id": "9a78989e3725",
+    "title": "How to Configure a Shared Folder in Windows",
+    "subtitle": "",
+    "url": "https://medium.com/@basharraed/how-to-configure-a-shared-folder-in-windows-9a78989e3725",
+    "date": "2026-01-09T16:01:46.139Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 6
+  },
+  {
+    "id": "2161a65b0bd2",
+    "title": "Monitor Unauthorized Access on Your Domain Controller Using Discord Alerts",
+    "subtitle": "",
+    "url": "https://medium.com/@basharraed/monitor-unauthorized-access-on-your-domain-controller-using-discord-alerts-2161a65b0bd2",
+    "date": "2026-01-09T16:01:10.731Z",
+    "image": "",
+    "tags": [
+      "logging-and-monitoring",
+      "active-directory",
+      "windows-server"
+    ],
+    "readMin": 3
+  },
+  {
+    "id": "7f71755fe8b7",
+    "title": "Enabling File Share Auditing in Active Directory (Windows Server)",
+    "subtitle": "",
+    "url": "https://medium.com/@basharraed/enabling-file-share-auditing-in-active-directory-windows-server-7f71755fe8b7",
+    "date": "2026-01-08T15:37:59.569Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 4
+  },
+  {
+    "id": "157737865e49",
+    "title": "How to Map Network Drives via GPO",
+    "subtitle": "",
+    "url": "https://medium.com/@basharraed/how-to-map-network-drives-via-gpo-157737865e49",
+    "date": "2026-01-08T15:37:12.918Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 6
+  },
+  {
+    "id": "ddd9bace8144",
+    "title": "Hardening Windows Environments with Microsoft Security Baseline Templates",
+    "subtitle": "",
+    "url": "https://medium.com/@basharraed/hardening-windows-environments-with-microsoft-security-baseline-templates-ddd9bace8144",
+    "date": "2026-01-07T15:30:51.611Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 6
+  },
+  {
+    "id": "abf092af1e1f",
+    "title": "Configure AD Feature: Print Server Role",
+    "subtitle": "Configuring a Print Server in Windows Server",
+    "url": "https://medium.com/@basharraed/configure-ad-feature-print-server-role-abf092af1e1f",
+    "date": "2026-01-07T15:30:29.831Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 12
+  },
+  {
+    "id": "174afc99098a",
+    "title": "Configure AD Features Part 1 (Configuring Baseline GPO’s, Centeralized Admin Control using…",
+    "subtitle": "Configuring a Baseline User Interface Policy for Domain-Joined Computers",
+    "url": "https://medium.com/@basharraed/configure-ad-features-part-1-configuring-baseline-gpos-centeralized-admin-control-using-174afc99098a",
+    "date": "2026-01-06T15:30:39.884Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 12
+  },
+  {
+    "id": "cbf7ba435e4b",
+    "title": "Enabling Remote Shutdown in Active Directory",
+    "subtitle": "How SMB, RPC, and WMI Work Together",
+    "url": "https://medium.com/@basharraed/enabling-remote-shutdown-in-active-directory-cbf7ba435e4b",
+    "date": "2026-01-06T15:30:15.410Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 8
+  },
+  {
+    "id": "59bc9a67a0b9",
+    "title": "Installing Windows Server Update Services (WSUS) in Active Directory",
+    "subtitle": "",
+    "url": "https://medium.com/@basharraed/installing-windows-server-update-services-wsus-in-active-directory-59bc9a67a0b9",
+    "date": "2026-01-05T15:29:08.826Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 12
+  },
+  {
+    "id": "322d38209814",
+    "title": "Enabling Remote Desktop in Active Directory",
+    "subtitle": "Remote Desktop Protocol (RDP) allows administrators or authorized users to remotely access domain-joined computers. In an Active Directory…",
+    "url": "https://medium.com/@basharraed/enabling-remote-desktop-in-active-directory-322d38209814",
+    "date": "2026-01-05T15:28:38.972Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 11
+  },
+  {
+    "id": "918f6e188846",
+    "title": "Configuring Unique Local Administrator Passwords Using Microsoft LAPS in Active Directory",
+    "subtitle": "",
+    "url": "https://medium.com/@basharraed/configuring-unique-local-administrator-passwords-using-microsoft-laps-in-active-directory-918f6e188846",
+    "date": "2026-01-04T14:51:54.005Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 5
+  },
+  {
+    "id": "d71ba658c812",
+    "title": "Preparing the Environment for Active Directory",
+    "subtitle": "",
+    "url": "https://medium.com/@basharraed/preparing-the-environment-for-active-directory-d71ba658c812",
+    "date": "2026-01-04T14:51:36.696Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 11
+  },
+  {
+    "id": "c83253cc1b64",
+    "title": "How to Create OUs, Groups, GPOs, and Join Machines to a Domain",
+    "subtitle": "",
+    "url": "https://medium.com/@basharraed/how-to-create-ous-groups-gpos-and-join-machines-to-a-domain-c83253cc1b64",
+    "date": "2026-01-03T13:04:36.578Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 21
+  },
+  {
+    "id": "8f8d7ad068cc",
+    "title": "Automating OS deployment using MDT and WDS",
+    "subtitle": "",
+    "url": "https://medium.com/@basharraed/automating-os-deployment-using-mdt-and-wds-8f8d7ad068cc",
+    "date": "2026-01-03T13:04:00.331Z",
+    "image": "",
+    "tags": [
+      "active-directory"
+    ],
+    "readMin": 31
+  },
+  {
+    "id": "fbdd52dd5b81",
+    "title": "How I Secured Our School Network with a Sophos XGS 3100 Firewall",
+    "subtitle": "A step-by-step journey into building a safer digital environment for students and staff",
+    "url": "https://medium.com/@basharraed/how-i-secured-our-school-network-with-a-sophos-xgs-3100-firewall-fbdd52dd5b81",
+    "date": "2025-09-30T11:35:15.717Z",
+    "image": "https://miro.medium.com/v2/resize:fit:1200/1*6D7yMTkC0tYBgrjhOgLLPA.jpeg",
+    "tags": [
+      "firewall",
+      "networking",
+      "system-administration",
+      "cybersecurity",
+      "it-security"
+    ],
+    "readMin": 38
+  },
+  {
+    "id": "a63969bef5bb",
+    "title": "WinHub-Controller",
+    "subtitle": "",
+    "url": "https://medium.com/@basharraed/winhub-controller-a63969bef5bb",
+    "date": "2025-09-21T10:19:09.414Z",
+    "image": "https://miro.medium.com/v2/resize:fit:1200/1*zfff5YgdjgfxRMGEO-v_fA.jpeg",
+    "tags": [
+      "system-administration",
+      "kali-linux",
+      "virtual-machine",
+      "side-project",
+      "cybersecurity"
+    ],
+    "readMin": 11
+  }
+]
