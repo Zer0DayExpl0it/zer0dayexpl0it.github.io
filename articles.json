@@ -1,5 +1,21 @@
 [
   {
+    "id": "c9902f845974",
+    "title": "Claude Decides, Groq Researches",
+    "subtitle": "How I gave Claude Code a cheaper model for web research, and why Claude still checks everything it brings back",
+    "url": "https://medium.com/@basharraed/claude-decides-groq-researches-c9902f845974",
+    "date": "2026-12-21T20:08:58.000Z",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*DqkXgHbKbJ9sdebNzH2yjg.png",
+    "tags": [
+      "claude-code",
+      "llm",
+      "cybersecurity",
+      "ai-agent",
+      "ai"
+    ],
+    "readMin": 14
+  },
+  {
     "id": "935d0235317c",
     "title": "Claude Code Without the Buzzwords: Skills, Agents, Hooks, MCP and Plugins",
     "subtitle": "What each one really is, how they fit together, and which one you need",
@@ -13,7 +29,7 @@
       "ai",
       "cybersecurity"
     ],
-    "readMin": 22
+    "readMin": 23
   },
   {
     "id": "a4b60f39ea85",
@@ -29,7 +45,7 @@
       "ai",
       "ai-agent"
     ],
-    "readMin": 15
+    "readMin": 16
   },
   {
     "id": "6ab139695139",
