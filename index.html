@@ -437,6 +437,20 @@
     100%{transform:none;filter:none;clip-path:none}}
   @media (prefers-reduced-motion: reduce){.gl-run{animation:none}}
 </style>
+<style id="experience-css">
+  .xp-list{display:flex;flex-direction:column;gap:18px;margin-top:40px}
+  .xp{position:relative;background:var(--panel);border:1px solid var(--panel-b);border-radius:18px;padding:26px 28px 24px 32px;backdrop-filter:blur(10px);transition:.3s var(--ease);overflow:hidden}
+  .xp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--blue),var(--purple))}
+  .xp:hover{border-color:var(--purple-soft)}
+  .xp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 20px;flex-wrap:wrap}
+  .xp h3{font-size:1.2rem;font-weight:600;margin:0}
+  .xp-org{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .xp-when{font-family:'JetBrains Mono';font-size:.74rem;color:var(--purple);white-space:nowrap;padding-top:4px}
+  .xp ul{margin:16px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+  .xp li{color:var(--muted);font-size:.92rem;line-height:1.55}
+  .xp li::marker{color:var(--blue)}
+  .xp li b{color:var(--text);font-weight:600}
+</style>
 <style id="extra-soc">
   /* labeled social pills */
   #socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -457,7 +471,7 @@
   <a href="#hero" class="logo"><b>~</b>/bashar_abdalla</a>
   <div class="nlinks" id="nlinks">
     <a href="#about">About</a><a href="#skills">Expertise</a><a href="#writeups">Writeups</a>
-    <a href="#certs">Certs</a><a href="#projects">Projects</a><a href="#articles">Articles</a><a href="#events">Events</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <a href="#certs">Certs</a><a href="#projects">Projects</a><a href="#articles">Articles</a><a href="#events">Events</a><a href="#experience">Experience</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
   </div>
   <button class="nburg" id="nburg" aria-label="Menu">≡</button>
 </div></nav>
@@ -574,14 +588,50 @@
   <div class="ev-grid" id="comps"></div>
 </div></section>
 
+<section id="experience"><div class="wrap">
+  <div class="eyebrow rv">09 — Experience</div>
+  <h2 class="stitle rv d1">Experience</h2>
+  <p class="slead rv d1">Where I've worked and what I did there.</p>
+  <div class="xp-list">
+    <article class="xp rv d1">
+      <div class="xp-head"><div><h3>Freelance Security &amp; AI Automation Engineer</h3><div class="xp-org">Remote · 4 clients, including a business owner in Canada</div></div><div class="xp-when">Aug 2026 – Present</div></div>
+      <ul>
+        <li><b>Security testing:</b> with client authorisation, tested client systems for vulnerabilities; found unnecessary open ports and API credentials exposed on an unauthenticated network share (CVSS 7.5, High), and fixed both.</li>
+        <li><b>Hardening:</b> hardened a client's workstation and router firewall configuration.</li>
+        <li><b>AI agents:</b> built Claude-based agents for web research, competitor price comparison within a 15 km radius, and social media video production.</li>
+        <li><b>Secure delivery:</b> client code kept in private GitHub repositories with secrets excluded; moving the agents to AWS (EC2, Lambda, Bedrock) with credentials in SSM Parameter Store.</li>
+      </ul>
+    </article>
+    <article class="xp rv d1">
+      <div class="xp-head"><div><h3>IT Coordinator</h3><div class="xp-org">Taryam American Private School · Sharjah, UAE · 500+ users, 120+ endpoints</div></div><div class="xp-when">2023 – Present</div></div>
+      <ul>
+        <li><b>Internal penetration test:</b> with management authorisation, tested the production network, Active Directory and web applications; 15+ findings, including a path from a standard domain user to full domain compromise on the legacy domain controller (CVSS 9.0, Critical).</li>
+        <li><b>Reporting:</b> delivered a risk-ranked report mapped to OWASP Top 10 and MITRE ATT&amp;CK, with prioritised fixes, to non-technical management.</li>
+        <li><b>Remediation &amp; re-testing:</b> built a new hardened AD domain on Windows Server 2016, applied GPO and Microsoft security baselines, then re-tested to confirm the old attack paths were closed.</li>
+        <li><b>Migration:</b> moved users and 120 endpoints to the new domain over weekend windows with no impact on students; scripted about 70% of the domain rejoins with PowerShell over SSH.</li>
+        <li><b>Lateral-movement reduction:</b> replaced a shared local administrator password with LAPS-managed unique passwords; isolated the legacy domain controller on an admin-only VLAN.</li>
+        <li><b>Security engineering:</b> built a SOC automation platform connecting Claude to Wazuh SIEM via MCP and n8n; replaced the edge router with a Sophos XGS 3100 and segmented the network; teach a Grade 12 web application security course.</li>
+      </ul>
+    </article>
+    <article class="xp rv d1">
+      <div class="xp-head"><div><h3>Network Support Engineer</h3><div class="xp-org">VTEL · Amman, Jordan</div></div><div class="xp-when">2022 – 2023</div></div>
+      <ul>
+        <li>Maintained and troubleshot Fortinet, Palo Alto and Sophos firewalls in a live ISP environment.</li>
+        <li>Configured Juniper MX960 and Cisco devices, including VLANs, PPPoE/DHCP and bridge/router setups for client lines.</li>
+        <li>Maintained network documentation and incident response procedures across multi-vendor environments.</li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
 <section id="journey"><div class="wrap">
-  <div class="eyebrow rv">09 — Journey</div>
+  <div class="eyebrow rv">10 — Journey</div>
   <h2 class="stitle rv d1">The path so far</h2>
   <div class="tl" id="tl"></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <div class="eyebrow rv" style="justify-content:center">10 — Contact</div>
+  <div class="eyebrow rv" style="justify-content:center">11 — Contact</div>
   <h2 class="rv d1">Let's talk <span class="grad">security</span></h2>
   <p class="glead rv d1">Looking for a client-facing penetration testing consultancy role. I'm also open to red team work and engagements.</p>
   <div class="socials rv d2" id="socials"></div>
