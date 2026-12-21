@@ -76,6 +76,12 @@
   .logo{font-family:'JetBrains Mono';font-weight:500;font-size:.92rem;letter-spacing:.04em}
   .logo b{background:linear-gradient(110deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
   .nlinks{display:flex;gap:30px}
+  @media(max-width:1320px){.nlinks{gap:clamp(12px,1.6vw,24px)}.nlinks a{font-size:.8rem}}
+  @media(max-width:960px){
+    .nlinks{display:none}nav .nburg{display:block}
+    .nlinks.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:rgba(7,7,13,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--panel-b);padding:14px 28px;gap:0}
+    .nlinks.open a{padding:13px 0;border-bottom:1px solid var(--panel-b)}
+  }
   .nlinks a{font-size:.85rem;color:var(--muted);transition:.2s;position:relative}
   .nlinks a:hover{color:var(--text)}
   .nlinks a::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .25s var(--ease)}
@@ -451,6 +457,20 @@
   .xp li::marker{color:var(--blue)}
   .xp li b{color:var(--text);font-weight:600}
 </style>
+<style id="education-css">
+  .edu{position:relative;display:flex;gap:28px;align-items:center;margin-top:40px;background:var(--panel);border:1px solid var(--panel-b);border-radius:18px;padding:26px 28px 24px 32px;backdrop-filter:blur(10px);transition:.3s var(--ease);overflow:hidden}
+  .edu::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--blue),var(--purple))}
+  .edu:hover{border-color:var(--purple-soft)}
+  .edu-logo{flex:0 0 118px;height:140px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:12px}
+  .edu-logo img{max-width:100%;max-height:100%;object-fit:contain}
+  .edu-body{flex:1;min-width:0}
+  .edu h3{font-size:1.2rem;font-weight:600;margin:0}
+  .edu ul{margin:16px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+  .edu li{color:var(--muted);font-size:.92rem;line-height:1.55}
+  .edu li::marker{color:var(--blue)}
+  .edu li b{color:var(--text);font-weight:600}
+  @media(max-width:640px){.edu{flex-direction:column;align-items:flex-start}}
+</style>
 <style id="extra-soc">
   /* labeled social pills */
   #socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -471,7 +491,7 @@
   <a href="#hero" class="logo"><b>~</b>/bashar_abdalla</a>
   <div class="nlinks" id="nlinks">
     <a href="#about">About</a><a href="#skills">Expertise</a><a href="#writeups">Writeups</a>
-    <a href="#certs">Certs</a><a href="#projects">Projects</a><a href="#articles">Articles</a><a href="#events">Events</a><a href="#experience">Experience</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <a href="#certs">Certs</a><a href="#projects">Projects</a><a href="#articles">Articles</a><a href="#events">Events</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
   </div>
   <button class="nburg" id="nburg" aria-label="Menu">≡</button>
 </div></nav>
@@ -652,14 +672,31 @@
   </div>
 </div></section>
 
+<section id="education"><div class="wrap">
+  <div class="eyebrow rv">10 — Education</div>
+  <h2 class="stitle rv d1">Education</h2>
+  <article class="edu rv d1">
+    <div class="edu-logo"><img src="images/psut-logo.png" alt="Princess Sumaya University for Technology logo" loading="lazy"></div>
+    <div class="edu-body">
+      <div class="xp-head"><div><h3>B.Sc. Computer Engineering</h3><div class="xp-org">Princess Sumaya University for Technology (PSUT) · King Abdullah II School of Engineering · Amman, Jordan</div></div><div class="xp-when">2017 – 2022</div></div>
+      <ul>
+        <li><b>Graduation project:</b> Design and Implementation of a Deep Learning-based Image Tampering Detection Mobile Application, a two-person team project (Spring 2022): a mobile app that uses a deep learning model to detect whether an image has been edited or tampered with.</li>
+        <li><b>Cybersecurity Club:</b> member, 2019 – 2021.</li>
+        <li><b>University CTF 2020:</b> 14th place.</li>
+        <li><b>Training placement:</b> two-month internship at AlSaadah Technology Solutions, Sharjah (Jun – Aug 2021), arranged through the Computer Engineering department.</li>
+      </ul>
+    </div>
+  </article>
+</div></section>
+
 <section id="journey"><div class="wrap">
-  <div class="eyebrow rv">10 — Journey</div>
+  <div class="eyebrow rv">11 — Journey</div>
   <h2 class="stitle rv d1">The path so far</h2>
   <div class="tl" id="tl"></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-  <div class="eyebrow rv" style="justify-content:center">11 — Contact</div>
+  <div class="eyebrow rv" style="justify-content:center">12 — Contact</div>
   <h2 class="rv d1">Let's talk <span class="grad">security</span></h2>
   <p class="glead rv d1">Looking for a client-facing penetration testing consultancy role. I'm also open to red team work and engagements.</p>
   <div class="socials rv d2" id="socials"></div>
