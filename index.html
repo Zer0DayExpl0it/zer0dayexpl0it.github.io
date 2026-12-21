@@ -1037,7 +1037,7 @@ $('#proj').innerHTML=projs.map((p,i)=>`<a class="proj rv d${(i%2)+1}" data-tilt 
 /* locked project teasers: shown as "coming soon" until released */
 const lockedProjs=[
   {k:'AI Security · MCP',n:'Safeguard Agent',p:'An evidence-based malware and website analysis platform built with Claude and MCP.',s:'In final testing'},
-  {k:'AI Agents · Client work',n:'AI Market Research Agents',p:'Agents that track competitors and prices for a small business and turn it into a weekly report.',s:'In final testing'}];
+  {k:'AI Agents · Automation',n:'AI Market Research Agents',p:'Agents that track competitors and prices for a small business and turn it into a weekly report.',s:'In final testing'}];
 const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" stroke="#8B5CF6"/><g class="body"><rect x="4.5" y="11" width="15" height="10" rx="2.5" stroke="#3B82F6"/><circle cx="12" cy="15.4" r="1.3" fill="#3B82F6" stroke="none"/><path d="M12 16.6v1.6" stroke="#3B82F6"/></g></svg>';
 $('#proj').insertAdjacentHTML('beforeend',lockedProjs.map((p,i)=>`<div class="proj locked rv d${(i%2)+1}" aria-label="${esc(p.n)}: coming soon"><div class="lk-top"><div><div class="pk">${p.k}</div><h4>${esc(p.n)}</h4></div><div class="lk-lock">${LOCK_SVG}</div></div><p>${esc(p.p)}</p><div class="lk-redact" aria-hidden="true"><span></span><span></span><span></span></div><div class="lk-badge"><i></i>${esc(p.s)} · Coming soon</div></div>`).join(''));
 /* glitch helpers: shake/split via CSS class, letters scrambled briefly via JS */
