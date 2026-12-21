@@ -395,6 +395,30 @@
   .art-status{color:var(--muted);margin-top:24px;font-size:.95rem}
   .art-status a{color:var(--blue)}
 </style>
+<style id="locked-css">
+  /* locked "coming soon" project teasers */
+  .proj.locked{cursor:default;border-style:dashed;border-color:rgba(139,92,246,.35)}
+  .proj.locked:hover{transform:translateY(-4px);border-color:var(--purple-soft)}
+  .proj.locked .pk,.proj.locked h4,.proj.locked p{position:relative;z-index:1}
+  .lk-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .lk-badge{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono';font-size:.68rem;letter-spacing:.05em;color:var(--purple);border:1px solid var(--purple-soft);background:rgba(124,58,237,.12);border-radius:100px;padding:4px 11px;margin-top:14px;position:relative;z-index:1}
+  .lk-badge i{width:7px;height:7px;border-radius:50%;background:var(--purple);box-shadow:0 0 0 0 rgba(139,92,246,.6);animation:lkPing 2s infinite}
+  .lk-lock{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(124,58,237,.22));border:1px solid var(--panel-b);position:relative;z-index:1}
+  .lk-lock svg{width:28px;height:28px;overflow:visible}
+  .lk-lock .shackle{transform-origin:22px 11px;animation:lkTease 4.5s var(--ease) infinite}
+  .lk-lock .body{animation:lkShake 4.5s var(--ease) infinite;transform-origin:12px 17px}
+  .proj.locked:hover .lk-lock .shackle{animation:lkLift .9s var(--ease) forwards}
+  .lk-redact{display:flex;flex-direction:column;gap:8px;margin-top:14px;position:relative;z-index:1}
+  .lk-redact span{display:block;height:9px;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.06) 0%,rgba(139,92,246,.28) 50%,rgba(255,255,255,.06) 100%);background-size:200% 100%;animation:lkScan 2.6s linear infinite}
+  .lk-redact span:nth-child(2){width:86%;animation-delay:.25s}
+  .lk-redact span:nth-child(3){width:62%;animation-delay:.5s}
+  @keyframes lkTease{0%,70%,100%{transform:translateY(0)}76%{transform:translateY(-3px)}82%{transform:translateY(0)}86%{transform:translateY(-1.5px)}90%{transform:translateY(0)}}
+  @keyframes lkShake{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-7deg)}94%{transform:rotate(6deg)}97%{transform:rotate(-3deg)}}
+  @keyframes lkLift{0%{transform:translateY(0)}55%{transform:translateY(-4px)}75%{transform:translateY(-3px)}100%{transform:translateY(-3.5px)}}
+  @keyframes lkScan{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  @keyframes lkPing{0%{box-shadow:0 0 0 0 rgba(139,92,246,.6)}70%{box-shadow:0 0 0 8px rgba(139,92,246,0)}100%{box-shadow:0 0 0 0 rgba(139,92,246,0)}}
+  @media (prefers-reduced-motion: reduce){.lk-lock .shackle,.lk-lock .body,.lk-redact span,.lk-badge i{animation:none}}
+</style>
 <style id="extra-soc">
   /* labeled social pills */
   #socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -784,6 +808,12 @@ $('#dev').innerHTML=dev.map(skRow).join('');
 $('#tools').innerHTML=tools.map((c,i)=>`<div class="tcat rv d${(i%3)+1}"><div class="th"><div class="tic">${c.ic}</div><div class="tn">${c.h}</div></div><div class="tt">${c.t.map(x=>`<span class="pill">${x}</span>`).join('')}</div></div>`).join('');
 $('#certs-row').innerHTML=certs.map((c,i)=>`<div class="cert rv d${(i%3)+1}" data-cert="${i}"><div class="cb">${c.a}</div><div class="cf">${c.f}</div><div class="cm">Issued by ${c.iss}</div></div>`).join('');
 $('#proj').innerHTML=projs.map((p,i)=>`<a class="proj rv d${(i%2)+1}" data-tilt href="${p.url}" target="_blank" rel="noopener">${p.img?`<div class="proj-prev"><img src="${p.img}" alt="${esc(p.n)} preview" loading="lazy"></div>`:''}<div class="pk">${p.k}</div><h4>${p.n}</h4><p>${esc(p.p)}</p><div class="pm">${p.m} · Read on Medium →</div></a>`).join('');
+/* locked project teasers: shown as "coming soon" until released */
+const lockedProjs=[
+  {k:'AI Security · MCP',n:'Safeguard Agent',p:'An evidence-based malware and website analysis platform built with Claude and MCP.',s:'In final testing'},
+  {k:'AI Agents · Client work',n:'AI Market Research Agents',p:'Agents that track competitors and prices for a small business and turn it into a weekly report.',s:'In final testing'}];
+const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="shackle" d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" stroke="#8B5CF6"/><g class="body"><rect x="4.5" y="11" width="15" height="10" rx="2.5" stroke="#3B82F6"/><circle cx="12" cy="15.4" r="1.3" fill="#3B82F6" stroke="none"/><path d="M12 16.6v1.6" stroke="#3B82F6"/></g></svg>';
+$('#proj').insertAdjacentHTML('beforeend',lockedProjs.map((p,i)=>`<div class="proj locked rv d${(i%2)+1}" aria-label="${esc(p.n)}: coming soon"><div class="lk-top"><div><div class="pk">${p.k}</div><h4>${esc(p.n)}</h4></div><div class="lk-lock">${LOCK_SVG}</div></div><p>${esc(p.p)}</p><div class="lk-redact" aria-hidden="true"><span></span><span></span><span></span></div><div class="lk-badge"><i></i>${esc(p.s)} · Coming soon</div></div>`).join(''));
 $('#tl').innerHTML=tlData.map(t=>`<div class="tli rv"><div class="ty">${t.y}</div><div class="tt">${t.t}</div></div>`).join('');
 
 const evCard=(e,i)=>{
