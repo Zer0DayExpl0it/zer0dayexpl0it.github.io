@@ -648,14 +648,17 @@ const FALLBACK=[
 
 /* ---- profile data (skills/tools/certs/projects/timeline) ---- */
 const off=[{n:'Active Directory Exploitation',p:95,y:'core'},{n:'Privilege Escalation',p:90,y:'core'},{n:'Internal Web App Testing',p:88,y:'core'},{n:'Kerberos Attacks',p:88,y:'core'},{n:'Lateral Movement & Post-Ex',p:85,y:'core'},{n:'Enterprise Networking',p:90,y:'CCNA'}];
-const dev=[{n:'Python',p:92,y:'core'},{n:'Bash',p:90,y:'core'},{n:'SQL',p:82,y:'core'},{n:'Flask / REST APIs',p:80,y:'core'},{n:'SSH Automation',p:85,y:'core'}];
+const dev=[{n:'Python',p:92,y:'core'},{n:'Bash / PowerShell',p:90,y:'core'},{n:'SQL',p:82,y:'core'},{n:'Flask / REST APIs',p:80,y:'core'},{n:'SSH Automation',p:85,y:'core'}];
 const tools=[
   {ic:'🔍',h:'Enumeration',t:['Nmap','BloodHound','CrackMapExec','enum4linux','LDAPSearch']},
   {ic:'🕸',h:'Web App Testing',t:['Burp Suite','SQLMap','ffuf','Gobuster']},
-  {ic:'🏰',h:'Active Directory',t:['BloodHound','Impacket','Mimikatz','Rubeus','CrackMapExec']},
-  {ic:'💥',h:'Exploitation',t:['Metasploit','Impacket','Pass-the-Hash','DCSync']},
+  {ic:'🏰',h:'Active Directory',t:['BloodHound','Impacket','Mimikatz','Rubeus','NetExec','Certipy']},
+  {ic:'💥',h:'Exploitation',t:['Metasploit','Responder','Evil-WinRM','Hashcat','Pass-the-Hash','DCSync']},
   {ic:'📡',h:'Network Analysis',t:['Wireshark','tcpdump','Sophos','Fortinet','Palo Alto']},
-  {ic:'🤖',h:'Automation & SOC',t:['Wazuh SIEM','n8n','MariaDB','Claude / MCP','Docker']}];
+  {ic:'🤖',h:'Automation & SOC',t:['Wazuh SIEM','n8n','MariaDB','Claude / MCP','Docker']},
+  {ic:'🧠',h:'AI Agent Engineering',t:['Claude Code','Claude API','MCP servers','Skills & subagents','Hooks','Playwright','Groq API','Obsidian memory']},
+  {ic:'☁️',h:'Cloud Security (AWS)',t:['IAM','STS / AssumeRole','CloudTrail','GuardDuty','KMS','S3','EC2 / Lambda','Bedrock']},
+  {ic:'📋',h:'Reporting & Frameworks',t:['OWASP Top 10','MITRE ATT&CK','CVSS v3.1','Risk-ranked reports','Remediation & re-testing']}];
 const certs=[
   {a:'OSCP+',n:'OSCP+',f:'OffSec Certified Professional+',iss:'OffSec',id:'OSID 57185189',d:'July 2025',img:'images/cert-oscp-plus.jpg',verify:'',body:'24-hour fully hands-on exam: compromise a set of machines and submit a professional report. The "+" reflects the current continuously-updated OSCP.'},
   {a:'AWS',n:'AWS Certified Security – Specialty',f:'AWS Certified Security – Specialty',iss:'Amazon Web Services',id:'Validation code 5955ffb76eff4c6c8e19a8de50ab7410 · valid until November 2029',d:'November 2026',img:'images/cert-aws-security.png',verify:'https://www.credly.com/badges/7149c193-bc63-4321-addc-fc4e48056f2e/public_url',body:'Professional-level AWS exam (SCS-C03) on securing cloud workloads: IAM, threat detection and incident response, infrastructure and data protection, logging, and governance.'},
