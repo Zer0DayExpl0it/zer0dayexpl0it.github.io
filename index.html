@@ -346,6 +346,7 @@
   .ev-slide .ev{width:100%;transform:scale(.66);opacity:.35;filter:blur(1.5px) saturate(.55);transition:transform .45s var(--ease),opacity .45s var(--ease),filter .45s var(--ease);pointer-events:none;flex-direction:column;background:var(--panel);border:1px solid var(--panel-b);border-radius:18px;overflow:hidden;backdrop-filter:blur(10px);transform-origin:center center}
   .ev-slide.is-center .ev{transform:scale(1.22);opacity:1;filter:none;pointer-events:auto;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px var(--purple-soft);border-color:var(--purple-soft);z-index:2;position:relative}
   a.ev{text-decoration:none;color:inherit;cursor:pointer}
+  .evlinks{display:flex;flex-wrap:wrap;gap:6px 16px}.evlinks a{text-decoration:none}.evlinks a:hover{text-decoration:underline}
   .ev .evimg{width:100%;aspect-ratio:16/10;object-fit:cover;background:#0c0c15;display:block;-webkit-user-drag:none;user-select:none}
   .ev .evb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px}
   .ev h4{font-size:1.12rem;font-family:'JetBrains Mono';font-weight:500;line-height:1.35}
@@ -701,7 +702,7 @@ const confs=[
 const comps=[
   {img:IMG.machinectf,title:'Machine CTF',date:'2021',dateISO:'2021-01-01',loc:'On-site CTF',url:''},
   {img:IMG.htbseason10,title:'Hack The Box — Season 10',date:'2026',dateISO:'2026-01-01',loc:'as Zer0DayExpl0it',url:'https://www.linkedin.com/posts/bashar-abdalla_hackthebox-cybersecurity-offensivesecurity-activity-7458168179555667968-ju-g'},
-  {img:IMG.htbseason11,title:'Hack The Box — Season 11',date:'June 2026',dateISO:'2026-06-17',loc:'Checkpoint · Nimbus · Enigma',url:''}
+  {img:IMG.htbseason11,title:'Hack The Box — Season 11',date:'June 2026',dateISO:'2026-06-17',loc:'as Zer0DayExpl0it',url:'',links:[{l:'Checkpoint',u:'https://www.linkedin.com/posts/bashar-abdalla_htb-share-7473082086061559810-oAwl/'},{l:'Nimbus',u:'https://www.linkedin.com/posts/bashar-abdalla_just-completed-nimbus-on-hack-the-box-a-share-7476370453377224705-VTQa/'},{l:'Enigma',u:'https://www.linkedin.com/posts/bashar-abdalla_just-rooted-enigma-season-11-machine-on-hack-share-7477067377260687360-w91P/'}]}
 ];
 
 /* ============================================================
@@ -886,6 +887,7 @@ const evCardGrid=(e,i)=>{
       <h4>${esc(e.title)}</h4>
       <div class="evmeta">${esc(e.date)}${e.loc?` • ${esc(e.loc)}`:''}</div>
       ${e.url?`<span class="evmore">View LinkedIn Post →</span>`:''}
+      ${e.links?`<div class="evlinks">${e.links.map(k=>`<a class="evmore" href="${k.u}" target="_blank" rel="noopener">${esc(k.l)} →</a>`).join('')}</div>`:''}
     </div>`;
   return e.url
     ? `<a class="ev rv d${(i%3)+1}" href="${e.url}" target="_blank" rel="noopener">${inner}</a>`
