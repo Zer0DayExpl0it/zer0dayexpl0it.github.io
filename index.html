@@ -174,6 +174,12 @@
   .tcat .tic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:1.1rem;background:linear-gradient(135deg,rgba(59,130,246,.2),rgba(124,58,237,.2));border:1px solid var(--panel-b)}
   .tcat .tn{font-family:'Space Grotesk';font-weight:600;font-size:1rem}
   .tcat .tt{display:flex;flex-wrap:wrap;gap:7px}
+  .lang-card{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+  .lang-card .th{margin-bottom:0}
+  .lang-item{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+  .lang-item b{font-family:'Space Grotesk';font-size:1.05rem}
+  .lang-item .lv{font-family:'JetBrains Mono';font-size:.8rem;color:var(--blue)}
+  .lang-item .lm{font-family:'JetBrains Mono';font-size:.72rem;color:var(--faint)}
   .pill{font-family:'JetBrains Mono';font-size:.74rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--panel-b);border-radius:7px;padding:4px 10px;transition:.2s}
   .pill:hover{color:var(--blue);border-color:var(--blue-soft)}
 
@@ -456,6 +462,10 @@
     <div class="rv d3"><div class="cat-label">Development</div><div id="dev"></div></div>
   </div>
   <div class="tool-cats" id="tools"></div>
+  <div class="tcat lang-card rv d1" id="languages">
+    <div class="th"><div class="tic">🌐</div><div class="tn">Languages</div></div>
+    <div class="lang-item"><b>English</b><span class="lv">IELTS Academic · Overall band 7.0 (C1)</span><span class="lm">IELTS Official · Feb 2026</span></div>
+  </div>
 </div></section>
 
 <section id="writeups"><div class="wrap">
