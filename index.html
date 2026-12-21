@@ -444,7 +444,17 @@
   @media (prefers-reduced-motion: reduce){.gl-run{animation:none}}
 </style>
 <style id="experience-css">
-  .xp-list{display:flex;flex-direction:column;gap:18px;margin-top:40px}
+  .xp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px;align-items:start}
+  .xp.open{grid-column:1/-1}
+  .xp-detail[hidden]{display:none!important}
+  .xp-sum{color:var(--muted);font-size:.92rem;line-height:1.55;margin:14px 0 0}
+  .xp-toggle{margin-top:14px;background:none;border:0;padding:0;cursor:pointer;font-family:'JetBrains Mono';font-size:.78rem;color:var(--blue);font-weight:500}
+  .xp-toggle:hover{color:#fff}
+  .xp-toggle span{display:inline-block;transition:transform .25s var(--ease)}
+  .xp.open .xp-toggle span{transform:rotate(180deg)}
+  .xp.open .xp-detail{animation:xpIn .35s var(--ease)}
+  @keyframes xpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  @media(max-width:760px){.xp-list{grid-template-columns:1fr}}
   .xp{position:relative;background:var(--panel);border:1px solid var(--panel-b);border-radius:18px;padding:26px 28px 24px 32px;backdrop-filter:blur(10px);transition:.3s var(--ease);overflow:hidden}
   .xp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--blue),var(--purple))}
   .xp:hover{border-color:var(--purple-soft)}
@@ -536,7 +546,9 @@
   <div class="xp-list">
     <article class="xp rv d1">
       <div class="xp-head"><div><h3>Freelance Security &amp; AI Automation Engineer</h3><div class="xp-org">Remote · 4 clients, including a business owner in Canada</div></div><div class="xp-when">Aug 2026 – Present</div></div>
-      <ul>
+      <p class="xp-sum">Security testing, hardening and Claude-based AI agents for 4 clients.</p>
+      <button class="xp-toggle" type="button" aria-expanded="false">View details <span aria-hidden="true">↓</span></button>
+      <ul class="xp-detail" hidden>
         <li><b>Security testing:</b> with client authorisation, tested client systems for vulnerabilities; found unnecessary open ports and API credentials exposed on an unauthenticated network share (CVSS 7.5, High), and fixed both.</li>
         <li><b>Hardening:</b> hardened a client's workstation and router firewall configuration.</li>
         <li><b>AI agents:</b> built Claude-based agents for web research, competitor price comparison within a 15 km radius, and social media video production.</li>
@@ -545,7 +557,9 @@
     </article>
     <article class="xp rv d1">
       <div class="xp-head"><div><h3>Penetration Tester (Hack The Box)</h3><div class="xp-org">Self-employed · Remote</div></div><div class="xp-when">Jan 2024 – Present</div></div>
-      <ul>
+      <p class="xp-sum">Live, time-bound Hack The Box Season labs across web, network and Active Directory.</p>
+      <button class="xp-toggle" type="button" aria-expanded="false">View details <span aria-hidden="true">↓</span></button>
+      <ul class="xp-detail" hidden>
         <li>Take part in Hack The Box Seasons: live, time-bound labs that simulate real-world attacks across web, network and Active Directory environments.</li>
         <li>Exploit vulnerabilities including Local File Inclusion (LFI), Server-Side Request Forgery (SSRF), authentication flaws and Remote Code Execution (RCE).</li>
         <li>Active Directory attacks: enumeration, Kerberos abuse and privilege escalation (CRTP-aligned techniques).</li>
@@ -555,7 +569,9 @@
     </article>
     <article class="xp rv d1">
       <div class="xp-head"><div><h3>IT Coordinator</h3><div class="xp-org">Taryam American Private School · Sharjah, UAE · 500+ users, 120+ endpoints</div></div><div class="xp-when">Aug 2023 – Present</div></div>
-      <ul>
+      <p class="xp-sum">Internal pentest with a CVSS 9.0 domain-compromise finding, a hardened AD rebuild and a Claude-powered SOC, for 500+ users.</p>
+      <button class="xp-toggle" type="button" aria-expanded="false">View details <span aria-hidden="true">↓</span></button>
+      <ul class="xp-detail" hidden>
         <li><b>Internal penetration test:</b> with management authorisation, tested the production network, Active Directory and web applications; 15+ findings, including a path from a standard domain user to full domain compromise on the legacy domain controller (CVSS 9.0, Critical).</li>
         <li><b>Reporting:</b> delivered a risk-ranked report mapped to OWASP Top 10 and MITRE ATT&amp;CK, with prioritised fixes, to non-technical management.</li>
         <li><b>Remediation &amp; re-testing:</b> built a new hardened AD domain on Windows Server 2016, applied GPO and Microsoft security baselines, then re-tested to confirm the old attack paths were closed.</li>
@@ -569,7 +585,9 @@
     </article>
     <article class="xp rv d1">
       <div class="xp-head"><div><h3>Network Support Engineer</h3><div class="xp-org">VTEL (ISP) · Network Operation Center · Amman, Jordan</div></div><div class="xp-when">Aug 2022 – Aug 2023</div></div>
-      <ul>
+      <p class="xp-sum">Vulnerability assessment with Nessus, firewalls and routing in an ISP Network Operation Center.</p>
+      <button class="xp-toggle" type="button" aria-expanded="false">View details <span aria-hidden="true">↓</span></button>
+      <ul class="xp-detail" hidden>
         <li><b>Vulnerability assessment:</b> found vulnerabilities in the company's networks, machines and software, mainly with Nessus, helped remove them or reduce the risk, and wrote reports on the findings.</li>
         <li><b>Testing:</b> built experiments and simulations to find weak points in systems and networks.</li>
         <li><b>Patch management:</b> handled day-to-day OS patching inside the data centre on Linux infrastructure.</li>
@@ -583,7 +601,9 @@
     </article>
     <article class="xp rv d1">
       <div class="xp-head"><div><h3>IT Specialist (Internship)</h3><div class="xp-org">AlSaadah Technology Solutions · Sharjah, UAE · University training placement</div></div><div class="xp-when">Jun 2021 – Aug 2021</div></div>
-      <ul>
+      <p class="xp-sum">Two-month training placement in networking, network security and infrastructure.</p>
+      <button class="xp-toggle" type="button" aria-expanded="false">View details <span aria-hidden="true">↓</span></button>
+      <ul class="xp-detail" hidden>
         <li>Two-month training placement (29 Jun – 26 Aug 2021) arranged with the PSUT Computer Engineering department, applying university concepts in practice.</li>
         <li><b>Networking:</b> routing and switching protocols; Wi-Fi protocols and coverage.</li>
         <li><b>Security:</b> network security and CCTV system engineering.</li>
@@ -1001,6 +1021,7 @@ const evCardGrid=(e,i)=>{
     : `<div class="ev rv d${(i%3)+1}">${inner}</div>`;
 };
 $('#confs').innerHTML=confs.map((e,i)=>`<div class="ev-slide" data-i="${i}">${evCard(e,i)}</div>`).join('');
+document.querySelectorAll('.xp-toggle').forEach(b=>b.addEventListener('click',()=>{const card=b.closest('.xp'),ul=card.querySelector('.xp-detail'),open=!card.classList.contains('open');card.classList.toggle('open',open);ul.hidden=!open;b.setAttribute('aria-expanded',open);b.firstChild.textContent=open?'Hide details ':'View details ';if(open&&card.getBoundingClientRect().top<80)card.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});}));
 $('#comps').innerHTML=comps.map(evCardGrid).join('');
 
 /* ============================================================
