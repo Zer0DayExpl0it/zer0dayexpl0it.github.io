@@ -93,6 +93,7 @@
   .activity-strip .act-row::-webkit-scrollbar{display:none}
   .act-label{color:var(--blue);letter-spacing:.06em;text-transform:uppercase;font-size:.68rem;margin-right:12px;flex:none}
   .act-item{color:var(--text);flex:none}
+  .act-item a{color:inherit;text-decoration:none}.act-item a:hover{color:var(--blue)}
   .act-kind{color:var(--faint)}
   .act-sep{color:var(--faint);margin:0 12px;flex:none}
   @media (max-width:760px){
@@ -713,7 +714,7 @@ const comps=[
    GitHub's unauthenticated 60 req/hr-per-IP limit (see
    fetchLatestWriteupActivity below).
    ============================================================ */
-const ACT_CACHE_KEY='bashar_activity_cache_v2';
+const ACT_CACHE_KEY='bashar_activity_cache_v3';
 const ACT_CACHE_MIN=60;
 function readActCache(){
   try{
@@ -729,7 +730,7 @@ function paintActivity(items){
   const el=document.getElementById('activityStrip');if(!el)return;
   if(!items||!items.length){el.innerHTML='';return;}
   const inner=`<span class="act-label">Latest:</span>`+items.map(i=>
-    `<span class="act-item">${esc(i.label)} <span class="act-kind">— ${esc(i.kind)}</span></span>`
+    `<span class="act-item">${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.label)}</a>`:esc(i.label)} <span class="act-kind">— ${esc(i.kind)}</span></span>`
   ).join('<span class="act-sep">·</span>');
   el.innerHTML=`<span class="act-row">${inner}</span>`;
 }
@@ -763,6 +764,10 @@ async function fetchLatestWriteupActivity(){
   if(!res.ok)throw new Error('commits '+res.status);
   const commits=await res.json();
   if(!Array.isArray(commits)||!commits.length)return [];
+  // only list writeups that still exist, so deleted or test files never show
+  const treeRes=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/git/trees/${GH.branch}?recursive=1`,{headers:{'Accept':'application/vnd.github+json'}});
+  if(!treeRes.ok)throw new Error('tree '+treeRes.status);
+  const live=new Set(((await treeRes.json()).tree||[]).filter(t=>t.type==='blob').map(t=>t.path));
   const seen=new Set();
   const items=[];
   for(const c of commits){
@@ -777,7 +782,8 @@ async function fetchLatestWriteupActivity(){
       const key=f.filename;
       if(seen.has(key))continue;
       seen.add(key);
-      const kind=f.status==='added'?'writeup added':(f.status==='removed'?'writeup removed':'writeup updated');
+      if(f.status==='removed'||!live.has(key))continue;
+      const kind=f.status==='added'?'writeup added':'writeup updated';
       const when=c.commit?.author?.date||c.commit?.committer?.date;
       items.push({label:title,kind,ts:when?Date.parse(when):0});
     }
@@ -793,7 +799,12 @@ async function renderActivity(force){
     if(cached){paintActivity(cached);return;}
   }
   try{
-    const items=await fetchLatestWriteupActivity();
+    const [wu,arts]=await Promise.all([
+      fetchLatestWriteupActivity().catch(()=>[]),
+      fetch('articles.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])
+    ]);
+    const items=[...wu,...arts.slice(0,5).map(a=>({label:a.title,kind:'new article',ts:Date.parse(a.date),url:a.url}))]
+      .sort((a,b)=>b.ts-a.ts).slice(0,5);
     writeActCache(items);
     paintActivity(items);
   }catch(err){
@@ -967,8 +978,9 @@ $('#comps').innerHTML=comps.map(evCardGrid).join('');
 
   addEventListener('resize',()=>{goTo(currentIndex());},{passive:true});
   /* settle on the true center after layout/fonts/images load */
-  requestAnimationFrame(()=>goTo(0));
-  window.addEventListener('load',()=>goTo(currentIndex()));
+  updateState();
+  requestAnimationFrame(()=>{goTo(0);updateState();});
+  window.addEventListener('load',()=>{goTo(currentIndex());updateState();});
 })();
 
 $('#socials').innerHTML=socials.map(s=>`<a class="soc" href="${s.href}" ${s.ic==='email'?'':'target="_blank" rel="noopener"'} aria-label="${esc(s.label)}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[s.ic]}</svg><span class="socl">${esc(s.label)}${s.note?`<small>${esc(s.note)}</small>`:''}</span></a>`).join('');
